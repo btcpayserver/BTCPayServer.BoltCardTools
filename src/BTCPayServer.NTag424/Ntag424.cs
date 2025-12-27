@@ -149,10 +149,10 @@ retry:
         NtagResponse resp;
         if (first)
         {
-            resp = await SendAPDU(NtagCommands.AuthenticateEV2FirstPart1 with
-            {
+                resp = await SendAPDU(NtagCommands.AuthenticateEV2FirstPart1 with
+                {
                 Data = $"{(byte)keyNo:x2}03000000".HexToBytes()
-            }, cancellationToken);
+                }, cancellationToken);
         }
         else
         {
@@ -253,11 +253,30 @@ retry:
         return (await SendAPDU(NtagCommands.GetCardUID, cancellationToken)).Data;
     }
 
+    public async Task<byte[]> GetTTStatus(CancellationToken cancellationToken = default)
+    {
+        return (await SendAPDU(NtagCommands.GetTTStatus, cancellationToken)).Data;
+    }
+
     public async Task SetRandomUID(CancellationToken cancellationToken = default)
     {
         await SendAPDU(NtagCommands.SetConfiguration with
         {
             Data = new byte[] { 0x00, 0x02 }
+        }, cancellationToken);
+    }
+
+    public async Task ConfigureTT(int? keyNo, CancellationToken cancellationToken = default)
+    {
+        byte ttStatusKey = 0x0E; //free access
+        if (keyNo.HasValue)
+        {
+            ttStatusKey = (byte)keyNo.Value;
+        }
+
+        await SendAPDU(NtagCommands.SetConfiguration with
+        {
+            Data = new byte[] { 0x07, 0b00000001, ttStatusKey}
         }, cancellationToken);
     }
 
