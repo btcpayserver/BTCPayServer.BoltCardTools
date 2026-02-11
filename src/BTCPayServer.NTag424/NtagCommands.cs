@@ -90,7 +90,7 @@ public record NTagCommand(string Name, byte CLA, byte INS, byte? P1, byte? P2, b
         return ToBytes().ToHex();
     }
 
-    internal NTagCommand Encode(Ntag424.Session currentSession)
+    internal NTagCommand Encode(Session currentSession)
     {
         if (CommMode is null)
             throw new InvalidOperationException("CommMode isn't set");
