@@ -70,7 +70,7 @@ public class UnitTest1
     [InlineData("01", "01800000000000000000000000000000")]
     public void CanDoPadding(string data, string padded)
     {
-        var actual = Ntag424.Session.PaddingForEnc(data.HexToBytes()).ToHex();
+        var actual = Session.PaddingForEnc(data.HexToBytes()).ToHex();
         Assert.Equal(padded, actual);
     }
 
@@ -93,7 +93,7 @@ public class UnitTest1
     [Fact]
     public void CanCreateCommModeMAC()
     {
-        var session = new Ntag424.Session(0, AESKey.Default, new AESKey(new byte[16]), new AESKey("8248134A386E86EB7FAF54A52E536CB6".HexToBytes()), "7A21085E".HexToBytes());
+        var session = new Session(0, AESKey.Default, new AESKey(new byte[16]), new AESKey("8248134A386E86EB7FAF54A52E536CB6".HexToBytes()), "7A21085E".HexToBytes());
         var command = NtagCommands.GetFileSettings with
         {
             CommMode = CommMode.MAC,
@@ -111,7 +111,7 @@ public class UnitTest1
     [Fact]
     public void CanCreateCommModeFull()
     {
-        var session = new Ntag424.Session(0, AESKey.Default, new AESKey("7305E2CCA5B0377617CDBFEB96C9B358".HexToBytes()), new AESKey("8B485037C8C2FB400D79BF0AB956F28F".HexToBytes()), "856C1841".HexToBytes());
+        var session = new Session(0, AESKey.Default, new AESKey("7305E2CCA5B0377617CDBFEB96C9B358".HexToBytes()), new AESKey("8B485037C8C2FB400D79BF0AB956F28F".HexToBytes()), "856C1841".HexToBytes());
         var command = NtagCommands.WriteData with
         {
             CommMode = CommMode.Full,

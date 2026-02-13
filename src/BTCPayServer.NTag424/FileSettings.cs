@@ -115,6 +115,7 @@ public record FileSettings
     }
     public FileSettings(byte[] fileSettings, bool update)
     {
+        RawBytes = fileSettings;
         int i = 0;
         if (!update)
         {
@@ -182,7 +183,7 @@ public record FileSettings
             i += 3;
         }
     }
-
+    public byte[] RawBytes { get; set; }
     public bool SDMUID { get; set; }
     public bool SDMReadCtr { get; set; }
     public bool SDMReadCtrLimit { get; set; }

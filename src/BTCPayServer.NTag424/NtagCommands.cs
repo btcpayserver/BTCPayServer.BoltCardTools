@@ -90,7 +90,7 @@ public record NTagCommand(string Name, byte CLA, byte INS, byte? P1, byte? P2, b
         return ToBytes().ToHex();
     }
 
-    internal NTagCommand Encode(Ntag424.Session currentSession)
+    internal NTagCommand Encode(Session currentSession)
     {
         if (CommMode is null)
             throw new InvalidOperationException("CommMode isn't set");
@@ -137,6 +137,7 @@ internal class NtagCommands
         }
     };
     internal readonly static NTagCommand GetCardUID = new(Name: "GetCardUID", CLA: 0x90, INS: 0x51, P1: 0, P2: 0, Lc: null, Data: null, Le: 0, ExpectedStatus: 0x9100, CommMode: CommMode.Full);
+    internal readonly static NTagCommand GetTTStatus = new(Name: "GetTTStatus", CLA: 0x90, INS: 0xF7, P1: 0, P2: 0, Lc: 0, Data: null, Le: 0, ExpectedStatus: 0x9100, CommMode: CommMode.Full);
     internal readonly static NTagCommand GetFileCounters = new(Name: "GetFileCounters", CLA: 0x90, INS: 0xF6, P1: 0, P2: 0, Lc: null, Data: null, Le: 0, ExpectedStatus: 0x9100, CommMode: CommMode.Full);
     internal readonly static NTagCommand GetFileSettings = new(Name: "GetFileSettings", CLA: 0x90, INS: 0xF5, P1: 0, P2: 0, Lc: 1, Data: null, Le: 0, ExpectedStatus: 0x9100, CommMode: CommMode.MAC)
     {
